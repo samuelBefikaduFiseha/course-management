@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | LearnFlow</title>
+  <script>
+    if (localStorage.getItem("learnflow_theme") !== "light") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="sticky top-0 z-40 border-b border-white/70 bg-white/80 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="text-2xl font-black tracking-tight text-slate-950">Learn<span class="text-indigo-600">Flow</span></a>
+      <div class="hidden items-center gap-8 md:flex">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="courses.html">Courses</a>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+      </div>
+      <a class="btn-primary js-auth-action px-5 py-2.5" href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-6 py-14">
+    <section class="dark-card rounded-[2.5rem] p-8 text-white md:p-12">
+      <span class="rounded-full bg-white/15 px-4 py-2 text-sm font-bold">Course catalog</span>
+      <div class="mt-8 grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+        <div>
+          <h1 class="text-4xl font-black tracking-tight md:text-6xl">Find your next skill upgrade.</h1>
+          <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+            Explore mock courses across design, development, data, business, marketing, and productivity.
+          </p>
+        </div>
+        <div class="grid gap-3 rounded-[2rem] bg-white/10 p-4 sm:grid-cols-2">
+          <input id="courseSearch" class="form-input border-white/20 bg-white/90" type="search" placeholder="Search courses">
+          <select id="categoryFilter" class="form-input border-white/20 bg-white/90"></select>
+          <select id="levelFilter" class="form-input border-white/20 bg-white/90"></select>
+          <select id="sortCourses" class="form-input border-white/20 bg-white/90">
+            <option value="default">Sort by default</option>
+            <option value="rating">Highest rating</option>
+            <option value="popular">Most popular</option>
+            <option value="price-low">Lowest price</option>
+          </select>
+          <label class="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-bold text-white sm:col-span-2">
+            <input id="favoritesOnly" class="h-4 w-4 accent-indigo-500" type="checkbox">
+            Show favorite courses only
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <div id="courseGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

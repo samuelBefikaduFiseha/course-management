@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnFlow | Course Management</title>
+  <script>
+    if (localStorage.getItem("learnflow_theme") !== "light") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="sticky top-0 z-40 border-b border-white/70 bg-white/80 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="text-2xl font-black tracking-tight text-slate-950">Learn<span class="text-indigo-600">Flow</span></a>
+      <div class="hidden items-center gap-8 md:flex">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="courses.html">Courses</a>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a class="hidden font-bold text-slate-600 sm:inline" href="login.html">Login</a>
+        <a class="btn-primary js-auth-action px-5 py-2.5" href="register.html">Get Started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
+      <div>
+        <span class="badge">Front-end mock course platform</span>
+        <h1 class="mt-6 text-5xl font-black leading-tight tracking-tight text-slate-950 md:text-7xl">
+          Manage learning with an elegant course hub.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+          Browse courses, register, sign in, track progress, and preview your learning dashboard with polished mock data.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a class="btn-primary" href="courses.html">Explore Courses</a>
+          <a class="btn-secondary" href="dashboard.html">View Dashboard</a>
+        </div>
+        <div class="mt-10 grid max-w-xl grid-cols-3 gap-4">
+          <div>
+            <p class="text-3xl font-black">6+</p>
+            <p class="text-sm font-semibold text-slate-500">Courses</p>
+          </div>
+          <div>
+            <p class="text-3xl font-black">11k</p>
+            <p class="text-sm font-semibold text-slate-500">Learners</p>
+          </div>
+          <div>
+            <p class="text-3xl font-black">4.8</p>
+            <p class="text-sm font-semibold text-slate-500">Avg rating</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-[2.5rem] p-5">
+        <div class="dark-card rounded-[2rem] p-7 text-white">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm text-indigo-200">Current learner</p>
+              <h2 class="mt-1 text-2xl font-black js-user-name">Guest Learner</h2>
+            </div>
+            <div class="rounded-2xl bg-white/10 px-4 py-3 text-right">
+              <p class="text-xs text-slate-300">Progress</p>
+              <p class="text-2xl font-black">72%</p>
+            </div>
+          </div>
+          <div class="mt-8 space-y-4">
+            <div class="rounded-3xl bg-white/10 p-5">
+              <p class="font-black">UX Design Foundations</p>
+              <div class="mt-4 h-3 overflow-hidden rounded-full bg-white/10">
+                <div class="h-full w-[72%] rounded-full bg-indigo-300"></div>
+              </div>
+            </div>
+            <div class="rounded-3xl bg-white/10 p-5">
+              <p class="font-black">Modern JavaScript Pro</p>
+              <div class="mt-4 h-3 overflow-hidden rounded-full bg-white/10">
+                <div class="h-full w-[48%] rounded-full bg-amber-300"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 pb-20">
+      <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="badge">Popular courses</span>
+          <h2 class="mt-4 text-4xl font-black tracking-tight">Start with a curated path</h2>
+        </div>
+        <a class="font-bold text-indigo-600" href="courses.html">Browse all courses</a>
+      </div>
+      <div id="featuredCourses" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 pb-24">
+      <div class="glass-card grid gap-8 rounded-[2.5rem] p-8 md:grid-cols-3 md:p-10">
+        <div>
+          <p class="text-4xl font-black text-indigo-600">01</p>
+          <h3 class="mt-3 text-xl font-black">Create account</h3>
+          <p class="mt-2 text-slate-600">Register with mock credentials and enter your learner dashboard instantly.</p>
+        </div>
+        <div>
+          <p class="text-4xl font-black text-indigo-600">02</p>
+          <h3 class="mt-3 text-xl font-black">Choose courses</h3>
+          <p class="mt-2 text-slate-600">Filter mock courses by category, instructor, level, and learning goals.</p>
+        </div>
+        <div>
+          <p class="text-4xl font-black text-indigo-600">03</p>
+          <h3 class="mt-3 text-xl font-black">Track progress</h3>
+          <p class="mt-2 text-slate-600">Review enrolled courses, upcoming events, announcements, and progress bars.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white/70">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 py-8 text-sm text-slate-500 md:flex-row">
+      <p>© 2026 LearnFlow. Gebre-Medhin Damtew</p>
+      <p>Built with HTML, Tailwind CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
